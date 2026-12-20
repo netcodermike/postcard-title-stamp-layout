@@ -48,3 +48,22 @@ rejects({"width_mm": 12, "height_mm": 12, "title": "A" * 100})
 rejects({"width_mm": 60, "height_mm": 20, "subtitle": "No title"})
 
 print("Synthetic sample and edge cases passed.")
+
+root = Path(__file__).resolve().parent
+with TemporaryDirectory() as directory:
+    path = Path(directory) / "case.json"
+    data = json.loads((root / "sample.json").read_text(encoding="utf-8"))
+    data.update({'title': 'X', 'width_mm': 60, 'height_mm': 60, 'subtitle': '', 'date': '', 'preferred_font_mm': {'title': 8}})
+    path.write_text(json.dumps(data), encoding="utf-8-sig")
+    args = [sys.executable, "app.py"] + [str(path)]
+    text = subprocess.check_output(args, cwd=root, timeout=30)
+    assert b"Block height mm:" in text
+    args.append("--json")
+    actual = json.loads(subprocess.check_output(args, cwd=root, timeout=30))
+    assert actual["block_height_mm"] == 8, actual
+
+    data.update({'title': ''})
+    path.write_text(json.dumps(data), encoding="utf-8")
+    bad = subprocess.run(args, cwd=root, capture_output=True, timeout=30)
+    assert bad.returncode == 2 and bad.stderr and not bad.stdout, bad
+print("block_height_mm and input validation passed.")

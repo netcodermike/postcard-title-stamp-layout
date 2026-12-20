@@ -56,7 +56,7 @@ def analyze(data):
                           "top_mm": round(top, 7), "baseline_mm": round(top + 0.8 * font_size, 7),
                           "font_mm": round(font_size, 7), "width_mm": round(text_width, 7)})
         top += font_size + gap
-    return {"width_mm": width, "height_mm": height, "margin_mm": margin,
+    return {"block_height_mm": round(block_height, 7), "width_mm": width, "height_mm": height, "margin_mm": margin,
             "scale": round(scale, 7), "align": align, "lines": formatted}
 
 
@@ -86,4 +86,5 @@ def render(report):
         rows.append(f'{entry["role"]:<10} {entry["left_mm"]:>8.2f} {entry["top_mm"]:>8.2f} '
                     f'{entry["baseline_mm"]:>10.2f} {entry["font_mm"]:>8.2f} {entry["width_mm"]:>8.2f}')
         rows.append(f'  {entry["text"]}')
+    rows.append(f'Block height mm: {report["block_height_mm"]}')
     return "\n".join([*rows, "", "Use --svg for a printable preview or --json for positions."])

@@ -22,3 +22,7 @@ Set the stamp width, height, margins, and gaps in millimeters. Enter a required 
 The solver finds the largest common scale that preserves the preferred size ratios and fits all lines into the margin box. The JSON includes each line's left edge, top, baseline, width, and font size, measured from the upper-left corner. The SVG sets physical dimensions and explicitly fits the text lengths. Glyph outlines and baseline metrics still depend on the chosen viewer and font.
 
 Run python app.py sample.json --svg > stamp.svg to export an SVG preview. Use --json for the full numeric layout.
+
+## Report field `block_height_mm`
+
+Measure the scaled text block including interline gaps in millimetres. Input files support UTF-8 with or without a byte order mark.
